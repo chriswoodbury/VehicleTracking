@@ -1,0 +1,54 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Vehicle Tracking</PageTitle>
+
+<div style="text-align: center;">
+    <span style="font-weight: bold;">Vehicle Tracking</span>
+</div>
+
+<br />
+<br />
+<hr />
+<br />
+<span>Enter Serial Number:</span>
+<br />
+<input class="form-control" id="sn" type="number" @bind="serialNumber" />
+<br />
+<button class="btn btn-sm btn-primary" @onclick="TrackVehicle">Track Vehicle</button>
+<hr />
+
+@if (veh == null)
+{
+    
+}
+else
+{
+    @veh.Serial
+    <br />
+    <br />
+
+    <div>
+        <span>Vehicle</span>
+        <br />
+        @veh.Year @veh.Make @veh.Model
+    </div>
+}
+
+<br />
+<br />
+@if (pos == null)
+{
+
+}
+else
+{
+    
+    <div>
+        <span>Position</span>
+        <br />
+        lat: @pos.Latitude, long: @pos.Longitude
+    </div>
+}
+
+
